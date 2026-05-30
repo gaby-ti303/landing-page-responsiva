@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Naelly ✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0d0d1a;
+            color: #f0f0f5;
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+            transition: background 1.5s ease;
+        }
+
+        /* Estado quando a vela acende */
+        body.aceso {
+            background-color: #1a120b;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #d4af37; /* Dourado */
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Estilização da Vela */
+        .vela-container {
+            cursor: pointer;
+            display: inline-block;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .chama {
+            width: 16px;
+            height: 26px;
+            background: linear-gradient(to bottom, #ffea4a, #ff7b00);
+            border-radius: 50% 50% 20% 20%;
+            margin: 0 auto;
+            box-shadow: 0 0 20px #ffaa00;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.5s ease;
+        }
+
+        .chama.ativa {
+            opacity: 1;
+            transform: scale(1);
+            animation: balanco 1.5s infinite ease-in-out alternate;
+        }
+
+        .pavio {
+            width: 3px;
+            height: 10px;
+            background-color: #444;
+            margin: 0 auto;
+        }
+
+        .corpo-vela {
+            width: 40px;
+            height: 90px;
+            background: linear-gradient(to right, #ffffff, #e0e0e0);
+            border-radius: 4px 4px 2px 2px;
+            margin: 0 auto;
+            box-shadow: inset -5px 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Carta Escondida */
+        .carta {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 1.5s ease;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            color: #f5f5f5;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0px;
+            border-radius: 8px;
+            border-left: 2px solid transparent;
+        }
+
+        .carta.visivel {
+            opacity: 1;
+            max-height: 1000px;
+            padding: 20px;
+            border-left: 2px solid #d4af37;
+            margin-top: 20px;
+        }
+
+        .citacao {
+            font-style: italic;
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        /* Animação do balanço da chama */
+        @keyframes balanco {
+            0% { transform: skewX(-2deg) scale(1); }
+            100% { transform: skewX(2deg) scale(1.05); box-shadow: 0 0 25px #ffbb00; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="titulo">Clique na vela para acender, Naelly...</h1>
+
+        <div class="vela-container" onclick="acenderVela()">
+            <div class="chama" id="chama"></div>
+            <div class="pavio"></div>
+            <div class="corpo-vela"></div>
+        </div>
+
+        <div class="carta" id="carta">
+            <!-- Um versículo ou frase de santo que ela goste -->
+            <div class="citacao">"O importante não é fazer muito, mas fazer com amor." <br>— Santa Teresinha do Menino Jesus</div>
+            
+            <!-- Altere o texto abaixo para a sua mensagem pessoal -->
+            <p>
+                Naelly, fiz essa página em código especialmente para você. Assim como essa chama brilha no escuro, a sua fé e a sua presença iluminam tudo ao seu redor. Que você nunca se esqueça do quanto é especial e abençoada. Guarde esse cantinho sempre que precisar de uma luz. ✨
+            </p>
+        </div>
+    </div>
+
+    <!-- Música opcional de fundo (Instrumental suave) -->
+    <iframe id="musica" width="0" height="0" src="https://www.youtube.com/embed/5qap5aO4i9A?enablejsapi=1" frameborder="0" allow="autoplay"></iframe>
+
+    <script>
+        function acenderVela() {
+            // Ativa a chama e muda o fundo
+            document.getElementById('chama').classList.add('ativa');
+            document.body.classList.add('aceso');
+            
+            // Muda o título e exibe a carta
+            document.getElementById('titulo').innerText = "Que Deus abençoe o seu dia!";
+            document.getElementById('carta').classList.add('visivel');
+
+            // Dá play na música de fundo (tenta forçar o autoplay via postMessage)
+            const iframe = document.getElementById('musica');
+            iframe.src += "&autoplay=1";
+        }
+    </script>
+</body>
+</html>
